@@ -1,0 +1,179 @@
+:root {
+    --primary: #0f8382;
+    --primary-dark: #0b6a69;
+    --accent: #17b6a5;
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --text: #143642;
+    --muted: #5d7a85;
+    --border: #dce7ec;
+    --danger: #b23b3b;
+    --success: #1b7a4d;
+    --warn: #b8860b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.site-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: #fff;
+    padding: 18px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.site-header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    letter-spacing: .5px;
+}
+
+.site-header nav { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.site-header nav a {
+    color: #eafcfa;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background .15s;
+}
+
+.site-header nav a:hover { background: rgba(255,255,255,.18); }
+.site-header nav a.active { background: rgba(255,255,255,.28); }
+
+.container { flex: 1; padding: 28px 32px; max-width: 1280px; margin: 0 auto; width: 100%; }
+
+.card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 18px rgba(20,54,66,.1);
+}
+
+.card h2 { margin-top: 0; color: var(--primary-dark); }
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.card-header h2 { margin: 0; }
+
+.clinic-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .92rem;
+}
+
+.clinic-table th, .clinic-table td {
+    text-align: left;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.clinic-table th { color: var(--primary-dark); background: #f7fbfc; }
+.clinic-table tbody tr:hover { background: #f3fafb; }
+
+.clinic-table .actions { text-align: right; white-space: nowrap; }
+.clinic-table .empty { text-align: center; color: var(--muted); padding: 24px; }
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: .8em;
+    font-weight: 600;
+}
+
+.status-active { background: #e0f2e9; color: var(--success); }
+.status-discharged { background: #edeef2; color: var(--muted); }
+
+.btn {
+    display: inline-block;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: filter .15s, background .15s;
+}
+
+.btn:hover { filter: brightness(1.08); }
+
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-secondary { background: #e2edf1; color: var(--text); }
+.btn-edit { background: #e3f3f1; color: var(--primary-dark); padding: 5px 10px; }
+.btn-delete { background: #fdeaea; color: var(--danger); padding: 5px 10px; }
+
+.loading { color: var(--muted); }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+    font-size: .9rem;
+    color: var(--text);
+}
+
+.form-grid input,
+.form-grid select {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: .95rem;
+    background: #fff;
+    color: var(--text);
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+    outline: 2px solid var(--accent);
+    border-color: transparent;
+}
+
+.hint { color: var(--muted); font-weight: 400; font-size: .8rem; }
+
+.form-actions { margin-top: 22px; display: flex; gap: 10px; }
+
+.alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.alert-error { background: #fdeaea; color: var(--danger); }
+
+.site-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .82rem;
+    padding: 16px;
+    border-top: 1px solid var(--border);
+}
